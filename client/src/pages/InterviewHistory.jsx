@@ -58,7 +58,7 @@ const InterviewHistory = () => {
               <div>
                 <h3 className='text-lg font-semibold text-gray-800'>{item.role}</h3>
                 <p className='text-gray-500 text-sm mt-1'>{item.experience} - {item.mode}</p>
-                <p className='text-xs text-gray-400 mt-2'>{new Date(item.createdAT).toLocaleDateString()}</p>
+                <p className='text-xs text-gray-400 mt-2'>{new Date(item.createdAt).toLocaleDateString()}</p>
               </div>
               <div className='flex items-center gap-6'>
                 {/* SCORE */}

@@ -21,7 +21,7 @@ const InterviewReport = () => {
       }
     }
     fetchReport()
-  },[])
+  },[id])
 
   if(!report){
     return (
