@@ -385,45 +385,45 @@ export const finishInterview = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-       return res.status(500).json({ message: `failed to finish interview ${error}` })
+        return res.status(500).json({ message: `failed to finish interview ${error}` })
     }
 }
 
-export const getMyInterviews = async(req,res)=>{
+export const getMyInterviews = async (req, res) => {
     try {
-         
-        const interview = await Interview.find({userId:req.userId}).sort({createdAt: -1}).select("role experience mode finalScore status createdAt");
+
+        const interview = await Interview.find({ userId: req.userId }).sort({ createdAt: -1 }).select("role experience mode finalScore status createdAt");
 
 
         return res.status(200).json(interview)
     } catch (error) {
-         
-        return res.status(500).json({message:`failed to find current user Interview ${error}`})
+
+        return res.status(500).json({ message: `failed to find current user Interview ${error}` })
     }
 }
 
-export const getInterviewReport = async(req,res)=>{
+export const getInterviewReport = async (req, res) => {
     try {
         const interview = await Interview.findById(req.params.id)
-        if(!interview){
-            return res.status(404).json({message: "Interview not found"});
+        if (!interview) {
+            return res.status(404).json({ message: "Interview not found" });
         }
 
-         const totalQuestions = interview.questions.length;
+        const totalQuestions = interview.questions.length;
 
-       
+
         let totalConfidence = 0;
         let totalCommunication = 0;
         let totalCorrectness = 0;
 
         interview.questions.forEach((q) => {
-            
+
             totalConfidence += q.confidence || 0;
             totalCommunication += q.communication || 0;
             totalCorrectness += q.correctness || 0;
         });
 
-       
+
         const avgConfidence = totalQuestions
             ? totalConfidence / totalQuestions
             : 0;
@@ -445,6 +445,6 @@ export const getInterviewReport = async(req,res)=>{
 
 
     } catch (error) {
-         return res.status(500).json({message:`failed to find current user Interview report ${error}`})
+        return res.status(500).json({ message: `failed to find current user Interview report ${error}` })
     }
 }

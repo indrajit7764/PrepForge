@@ -13,7 +13,7 @@ import InterviewReport from './pages/InterviewReport.jsx'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-export const ServerUrl = "https://prepforge-xg5y.onrender.com"
+export const ServerUrl = import.meta.env.VITE_SERVER_URL;
 
 const App = () => {
   const dispatch = useDispatch()

@@ -12,10 +12,15 @@ dotenv.config()
 
 
 const app = express()
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://prepforge-client.onrender.com"
+];
+
 app.use(cors({
-    origin:"https://prepforge-client.onrender.com",
+    origin: allowedOrigins,
     credentials: true
-}))
+}));
 
 
 
